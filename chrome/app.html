@@ -45,10 +45,13 @@ body.hasimg #work{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)
 body.nosnow .snow{display:none}
 @media(prefers-reduced-motion:reduce){#lights::before,#lights::after{animation:none}.snow,#toggle{display:none}}
 summary{cursor:pointer;color:var(--gold)}.by{color:var(--mute);font-size:12px;margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}nav button{background:none;color:var(--gold)}nav button.active{background:var(--red);color:#fff}
 </style></head><body>
 <div id="lights"></div><div class="snow"></div><div class="snow"></div><button id="toggle">Tắt tuyết</button>
 <main>
 </head><body><main><h1>Vietnamese TransRedd</h1>
+<nav class="row"><button id="tabEdit" class="active">Dịch bài</button><button id="tabOld">Bài đã dịch</button></nav>
+<div id="editor">
 <p><input id="url" placeholder="Dán link bài Reddit rồi bấm Enter"></p>
 <p><button id="load">Hiện bài viết</button> <span id="msg" role="status"></span></p>
 <details><summary>Dịch hay hơn bằng Gemini (tùy chọn)</summary><p><input id="key" type="password" placeholder="Dán khóa Gemini API vào đây" autocomplete="off"></p></details>
@@ -56,4 +59,5 @@ summary{cursor:pointer;color:var(--gold)}.by{color:var(--mute);font-size:12px;ma
 <h2>Bản xuất</h2><p><input id="foot" value="Dịch bởi Maru" aria-label="Dòng ghi tên người dịch"></p>
 <p><button id="export">Export</button></p>
 <div id="result" hidden><textarea id="out" rows="18"></textarea><p><button id="copy">Chép</button> <button id="save">Tải file .txt</button> <span id="copyMsg"></span></p></div>
-</div></section><p style="text-align:center;color:var(--mute);margin-top:32px">Made by Maru</p></main><script src="fx.js"></script><script src="app.js"></script></body></html>
+</div></section></div><section id="history" hidden><p class="row"><button id="backup">Sao lưu ra file</button><label>Khôi phục từ file <input type="file" id="restore" accept=".json"></label> <span id="oldMsg"></span></p><div id="oldList"></div></section>
+<p style="text-align:center;color:var(--mute);margin-top:32px">Made by Maru</p></main><script src="fx.js"></script><script src="app.js"></script><script src="history.js"></script></body></html>

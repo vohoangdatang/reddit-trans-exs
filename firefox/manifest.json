@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Vietnamese TransRedd",
-  "version": "1.5",
+  "version": "1.6",
   "action": {
     "default_title": "Vietnamese TransRedd",
     "default_icon": {
@@ -42,5 +42,8 @@
     "96": "icon96.png",
     "128": "icon128.png"
   },
-  "author": "Maru"
+  "author": "Maru",
+  "permissions": [
+    "storage"
+  ]
 }

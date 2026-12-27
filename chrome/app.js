@@ -74,6 +74,7 @@ $('export').onclick=()=>{
   const head=['r/'+P.sub+'\nu/'+P.a+' ('+pts(P.s)+')',text('title',P.title),text('body',P.body)].filter(Boolean).join('\n');
   $('out').value=[head,'Link Reddit: https://redd.it/'+P.id,...C.map(c=>block(c,0)).filter(Boolean)].join(line)+line+'\n'+$('foot').value;
   $('result').hidden=false;$('copyMsg').textContent='';
+  saveBai();
 };
 $('copy').onclick=async()=>{await navigator.clipboard.writeText($('out').value);$('copyMsg').textContent='Đã chép.'};
 $('save').onclick=()=>el('a',{href:URL.createObjectURL(new Blob([$('out').value],{type:'text/plain'})),download:'reddit-'+P.id+'.txt'}).click();
