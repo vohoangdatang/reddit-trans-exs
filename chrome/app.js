@@ -8,7 +8,7 @@ const state=id=>D[id]||(D[id]={on:false,vi:''});
 function tree(listing){
   return (listing?.data?.children||[])
     .filter(x=>x.kind==='t1'&&!x.data.stickied&&x.data.author!=='AutoModerator'&&!['[deleted]','[removed]'].includes(x.data.body))
-    .map(({data:d})=>({id:d.id,a:d.author,s:d.score,t:d.body,n:5,open:true,kids:tree(d.replies)}))
+    .map(({data:d})=>({id:d.id,a:d.author,s:d.score,t:d.body,m:media(d.body,d.media_metadata),n:5,open:true,kids:tree(d.replies)}))
     .sort((a,b)=>b.s-a.s);
 }
 async function get(url){
@@ -39,11 +39,11 @@ async function load(){
 function slot(id,label,original){
   const s=state(id);
   const box=el('textarea',{value:s.vi,hidden:!s.on,placeholder:'Nhập bản dịch',oninput:e=>{s.vi=e.target.value;store()}});
-  const tick=el('input',{type:'checkbox',checked:s.on,onchange:e=>{s.on=e.target.checked;box.hidden=!s.on;store()}});
+  const tick=el('input',{type:'checkbox',checked:s.on,onchange:e=>{s.on=e.target.checked;box.hidden=!s.on;store();refreshPics()}});
   return [el('label',{className:'head'},tick,...label),el('div',{className:'src'},original),box];
 }
 function item(c,top){
-  const d=el('div',{className:top?'card':''},...slot(c.id,['u/'+c.a,el('span',{},pts(c.s))],c.t));
+  const d=el('div',{className:top?'card':'node'},...slot(c.id,['u/'+c.a,el('span',{},pts(c.s))],c.t));
   if(c.kids.length){
     d.append(el('button',{className:'alt',textContent:c.open?'Ẩn trả lời':'Xem '+c.kids.length+' trả lời',onclick:()=>{c.open=!c.open;draw()}}));
     if(c.open){
@@ -59,6 +59,7 @@ function draw(){
     el('div',{className:'card'},el('div',{className:'head'},'r/'+P.sub),el('div',{className:'head'},'u/'+P.a,el('span',{},pts(P.s))),
       ...slot('title',['Tiêu đề'],P.title),...(P.body?slot('body',['Nội dung bài'],P.body):[])));
   $('list').replaceChildren(...C.map(c=>item(c,true)));
+  refreshPics();
 }
 const text=(id,original)=>D[id]?.on?D[id].vi.trim()||original:'';
 // a reply that is ticked keeps its parent's name line, so the > levels stay readable

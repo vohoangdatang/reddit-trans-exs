@@ -1,8 +1,24 @@
-# Tiện ích dịch bài Reddit
+# Bàn dịch bài Reddit
 
-Tiện ích trình duyệt: dán link bài Reddit, dịch từng mục, rồi Export theo form của page RDVN, RVN inc,...
+Tiện ích trình duyệt: dán link bài Reddit, dịch từng mục, rồi Export.
 
 - `firefox/`: nén các file BÊN TRONG thư mục thành zip, ký trên addons.mozilla.org (On your own).
 - `chrome/`: chrome://extensions, bật Developer mode, Load unpacked, chọn thư mục này.
 
 Khi bôi đen chữ để dịch, đoạn đó được gửi tới Google Dịch.
+
+## Lịch sử thay đổi
+
+### 1.3
+- GIF và ảnh trong bình luận/reply hiện ở cột trái khi tick vào mục đó.
+- Giao diện Giáng sinh mới: nền xanh thông, đỏ và vàng, dây đèn, rừng thông, tuyết rơi. Chỉ dùng CSS, không tải font ngoài.
+- Đường nối màu theo từng cấp reply.
+
+### 1.2
+- Ảnh bài viết hiện bên trái, giao diện Giáng sinh đầu tiên.
+
+### 1.1
+- Bản Firefox, bôi đen để xem gợi ý dịch và copy.
+
+### 1.0
+- Dán link, tick, nhập bản dịch, Export.

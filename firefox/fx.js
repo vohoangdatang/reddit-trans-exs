@@ -1,39 +1,45 @@
-function showPics(d){
-  let urls=[];
-  if(d.gallery_data)urls=d.gallery_data.items.map(i=>{const s=d.media_metadata?.[i.media_id]?.s;return s?.u||s?.gif});
-  else if(/\.(jpe?g|png|gif|webp)(\?|$)/i.test(d.url||''))urls=[d.url];
-  else urls=[d.preview?.images?.[0]?.source?.url];
-  urls=urls.filter(u=>u&&u.startsWith('https://'));
-  const box=document.getElementById('pics');
-  box.replaceChildren(...urls.map(u=>Object.assign(new Image(),{src:u,alt:'Ảnh trong bài viết'})));
-  box.hidden=!urls.length;
-  document.body.classList.toggle('hasimg',urls.length>0);
-}
-const lights=Object.assign(document.createElement('div'),{id:'lights'});
-for(let i=0;i<24;i++){
-  const b=document.createElement('i');
-  b.style.setProperty('--c',['#ff3b3b','#ffc53d','#3ecf72','#4aa8ff','#ff6fd0'][i%5]);
-  b.style.animationDelay=(Math.random()*3)+'s';
-  lights.append(b);
-}
-const cv=Object.assign(document.createElement('canvas'),{id:'snow'});
-const btn=Object.assign(document.createElement('button'),{id:'toggle'});
-document.body.append(lights,cv,btn);
-const g=cv.getContext('2d');
-const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.8,v:Math.random()*.0009+.0004}));
-let on=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,frame=0;
-function snow(){
-  if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
-  g.clearRect(0,0,cv.width,cv.height);g.fillStyle='#ffffffb0';t+=.01;
-  for(const f of flakes){
-    f.y=(f.y+f.v)%1;
-    g.beginPath();g.arc(f.x*cv.width+Math.sin(t+f.r*9)*14,f.y*cv.height,f.r,0,7);g.fill();
+// Ảnh/GIF: của bài viết, cộng thêm của những bình luận đã tick
+let postPics=[];
+function media(t,meta){
+  const urls=[];
+  for(const [,k] of t.matchAll(/!\[(?:gif|img)\]\(([^)\s]+)[^)]*\)/g)){
+    const s=meta?.[k]?.s;
+    let u=s?.gif||s?.u;
+    if(!u&&k.startsWith('giphy|'))u='https://i.giphy.com/'+k.split('|')[1]+'.gif';
+    urls.push(u||k);
   }
-  frame=requestAnimationFrame(snow);
+  for(const [u] of t.matchAll(/https:\/\/(?:preview|i)\.redd\.it\/[^\s)\]]+/g))urls.push(u);
+  return [...new Set(urls.filter(u=>u&&u.startsWith('https://')))];
 }
-function setSnow(){
-  btn.textContent=on?'Tắt tuyết':'Bật tuyết';cv.hidden=!on;
-  cancelAnimationFrame(frame);if(on)snow();
+function showPics(d){
+  let urls;
+  if(d.gallery_data)urls=d.gallery_data.items.map(i=>{const s=d.media_metadata?.[i.media_id]?.s;return s?.gif||s?.u});
+  else if(/\.(jpe?g|png|gif|webp)(\?|$)/i.test(d.url||''))urls=[d.url];
+  else urls=[d.preview?.images?.[0]?.source?.url,...media(d.selftext||'',d.media_metadata)];
+  postPics=[...new Set(urls.filter(u=>u&&u.startsWith('https://')))];
 }
-btn.onclick=()=>{on=!on;setSnow()};
-setSnow();
+const figures=new Map();
+function figure(url,who){
+  const key=who+url;
+  if(!figures.has(key)){
+    const f=document.createElement('figure'),img=new Image(),cap=document.createElement('figcaption');
+    img.src=url;img.alt=who;img.loading='lazy';cap.textContent=who;f.append(img,cap);figures.set(key,f);
+  }
+  return figures.get(key);
+}
+function refreshPics(){
+  const ticked=[];let any=postPics.length>0;
+  const walk=c=>{
+    if(c.m.length)any=true;
+    if(D[c.id]?.on)c.m.forEach(u=>ticked.push(figure(u,'u/'+c.a)));
+    c.kids.forEach(walk);
+  };
+  C.forEach(walk);
+  const box=document.getElementById('pics');
+  box.replaceChildren(...ticked,...postPics.map(u=>figure(u,'Bài viết')));
+  box.hidden=!any;
+  document.body.classList.toggle('hasimg',any);
+}
+document.getElementById('toggle').onclick=e=>{
+  e.target.textContent=document.body.classList.toggle('nosnow')?'Bật tuyết':'Tắt tuyết';
+};
