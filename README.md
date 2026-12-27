@@ -8,7 +8,7 @@ Tiện ích trình duyệt: dán link bài Reddit, dịch từng mục, rồi Ex
 ## Lịch sử thay đổi
 
 ### 1.5
-- Tên mới: Vietnamese TransRedd. Logo mới, thêm credit Maru.
+- Update logo
 
 ### 1.4
 - Tùy chọn dịch gợi ý bằng Gemini (cần khóa API riêng, lưu trong trình duyệt). Không có khóa thì dùng Google Dịch.
