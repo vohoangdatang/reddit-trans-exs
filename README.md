@@ -9,6 +9,9 @@ Khi bôi đen chữ để dịch, đoạn đó được gửi tới Google Dịc
 
 ## Lịch sử thay đổi
 
+### 1.4
+- Tùy chọn dịch gợi ý bằng Gemini (cần khóa API riêng, lưu trong trình duyệt). Không có khóa thì dùng Google Dịch.
+
 ### 1.3
 - GIF và ảnh trong bình luận/reply hiện ở cột trái khi tick vào mục đó.
 - Giao diện Giáng sinh mới: nền xanh thông, đỏ và vàng, dây đèn, rừng thông, tuyết rơi. Chỉ dùng CSS, không tải font ngoài.
