@@ -1,6 +1,4 @@
-# Vietnamese TransRedd
-
-Tác giả: Maru
+# Vietnamese TransRedd by Maru
 
 Tiện ích trình duyệt: dán link bài Reddit, dịch từng mục, rồi Export.
 
