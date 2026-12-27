@@ -18,7 +18,7 @@ Tiện ích trình duyệt: dán link bài Reddit, dịch từng mục, rồi Ex
 
 ### 1.3
 - GIF và ảnh trong bình luận/reply hiện ở cột trái khi tick vào mục đó.
-- Giao diện Giáng sinh mới: nền xanh thông, đỏ và vàng, dây đèn, rừng thông, tuyết rơi. Chỉ dùng CSS, không tải font ngoài.
+- Giao diện Giáng sinh mới: nền xanh thông, đỏ và vàng, dây đèn, rừng thông, tuyết rơi.
 - Đường nối màu theo từng cấp reply.
 
 ### 1.2
