@@ -1,3 +1,46 @@
-{"manifest_version":3,"name":"Bàn dịch bài Reddit","version":"1.4","action":{"default_title":"Mở bàn dịch"},"background":{"scripts":["bg.js"]},
-"host_permissions":["https://*.reddit.com/*","https://redd.it/*","https://translate.googleapis.com/*","https://generativelanguage.googleapis.com/*"],
-"browser_specific_settings":{"gecko":{"id":"dich-reddit@local.tool","strict_min_version":"140.0","data_collection_permissions":{"required":["websiteContent"]}}}}
+{
+  "manifest_version": 3,
+  "name": "Vietnamese TransRedd",
+  "version": "1.5",
+  "action": {
+    "default_title": "Vietnamese TransRedd",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "96": "icon96.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "bg.js"
+    ]
+  },
+  "host_permissions": [
+    "https://*.reddit.com/*",
+    "https://redd.it/*",
+    "https://translate.googleapis.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "dich-reddit@local.tool",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "description": "Dán link bài Reddit, dịch từng mục sang tiếng Việt rồi xuất bản dịch.",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "96": "icon96.png",
+    "128": "icon128.png"
+  },
+  "author": "Maru"
+}

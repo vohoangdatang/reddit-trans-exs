@@ -1,9 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Bàn dịch bài Reddit",
-  "version": "1.4",
+  "name": "Vietnamese TransRedd",
+  "version": "1.5",
   "action": {
-    "default_title": "Mở bàn dịch"
+    "default_title": "Vietnamese TransRedd",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "96": "icon96.png",
+      "128": "icon128.png"
+    }
   },
   "background": {
     "service_worker": "bg.js"
@@ -13,5 +20,13 @@
     "https://redd.it/*",
     "https://translate.googleapis.com/*",
     "https://generativelanguage.googleapis.com/*"
-  ]
+  ],
+  "description": "Dán link bài Reddit, dịch từng mục sang tiếng Việt rồi xuất bản dịch.",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "96": "icon96.png",
+    "128": "icon128.png"
+  }
 }

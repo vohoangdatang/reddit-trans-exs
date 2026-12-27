@@ -1,11 +1,18 @@
-# Bàn dịch bài Reddit
+# Vietnamese TransRedd
+
+Tác giả: Maru
 
 Tiện ích trình duyệt: dán link bài Reddit, dịch từng mục, rồi Export.
 
 - `firefox/`: nén các file BÊN TRONG thư mục thành zip, ký trên addons.mozilla.org (On your own).
 - `chrome/`: chrome://extensions, bật Developer mode, Load unpacked, chọn thư mục này.
 
+Khi bôi đen chữ để dịch, đoạn đó được gửi tới Google Dịch.
+
 ## Lịch sử thay đổi
+
+### 1.5
+- Tên mới: Vietnamese TransRedd. Logo mới, thêm credit Maru.
 
 ### 1.4
 - Tùy chọn dịch gợi ý bằng Gemini (cần khóa API riêng, lưu trong trình duyệt). Không có khóa thì dùng Google Dịch.
