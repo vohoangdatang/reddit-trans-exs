@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Bàn dịch bài Reddit",
+  "version": "1.2",
+  "action": {
+    "default_title": "Mở bàn dịch"
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "host_permissions": [
+    "https://*.reddit.com/*",
+    "https://redd.it/*",
+    "https://translate.googleapis.com/*"
+  ]
+}

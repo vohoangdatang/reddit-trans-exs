@@ -1,0 +1,51 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Bàn dịch bài Reddit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#17272a;--mute:#5b6e71;--line:#c8d5d3;--acc:#0d6b68;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10191b;--card:#182427;--ink:#e3edec;--mute:#93a8aa;--line:#31464a;--acc:#5cc4bc;--on:#08201f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10191b;--card:#182427;--ink:#e3edec;--mute:#93a8aa;--line:#31464a;--acc:#5cc4bc;--on:#08201f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px}
+h1{margin:0 0 8px;font-size:26px}h2{font-size:18px;margin:28px 0 8px}
+input,textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+textarea{resize:vertical;min-height:64px}
+button,a.btn{font:inherit;font-weight:600;background:var(--acc);color:var(--on);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:none;color:var(--acc);padding:4px 0}
+.card{background:var(--card);border-radius:8px;padding:12px;margin:10px 0}
+.kids{border-left:2px solid var(--line);margin-left:6px;padding-left:12px}
+.head{display:flex;gap:8px;align-items:center;font-weight:600}.head span,.mute{color:var(--mute);font-weight:400}
+.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+[hidden]{display:none!important}
+#tip{position:absolute;z-index:9;width:min(360px,calc(100vw - 16px));max-height:300px;overflow:auto;background:var(--card);border:1px solid var(--acc);border-radius:8px;padding:8px 12px;box-shadow:0 6px 20px #0005}
+
+:root{--bg:#0a0c14;--card:#141824;--ink:#ece6da;--mute:#9a9fb3;--line:#343a52;--acc:#ff4d4d;--on:#170405;color-scheme:dark}
+body{background:radial-gradient(ellipse at top,#1d1f38,var(--bg) 60%) fixed var(--bg)}
+h1{font:900 clamp(30px,5vw,46px)/1.2 'Playfair Display',serif;text-align:center;color:#ff3b3b;text-shadow:0 0 8px #ff1f1f,0 0 28px #a80000}
+h2{font-family:'Playfair Display',serif;color:#ffd9a0}
+main{padding-top:52px}
+.card{position:relative;border:1px solid var(--line);margin:22px 0;padding-top:18px;box-shadow:0 8px 24px #0008}
+.card::before{content:"";position:absolute;left:6px;right:6px;top:-5px;height:14px;pointer-events:none;border-radius:8px;background:linear-gradient(#eef4ff,#eef4ff) 0 0/100% 5px no-repeat,radial-gradient(ellipse 22px 8px at 30px 3px,#eef4ff 96%,#0000) 0 0/97px 14px repeat-x,radial-gradient(ellipse 12px 6px at 14px 4px,#eef4ff 96%,#0000) 0 0/41px 14px repeat-x,radial-gradient(ellipse 4px 9px at 50px 4px,#eef4ff 96%,#0000) 0 0/143px 14px repeat-x}
+textarea:focus,input:focus{outline:none;border-color:#ffb347;box-shadow:0 0 10px #ffb34788}
+input[type=checkbox]{accent-color:#2f9e5b}
+body.hasimg main{max-width:1280px}
+body.hasimg #work{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;align-items:start}
+#pics{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+#pics img{display:block;width:100%;border-radius:8px;border:1px solid var(--line);margin-bottom:10px}
+@media(max-width:820px){body.hasimg #work{display:block}#pics{position:static;max-height:none}}
+#lights{position:fixed;inset:0 0 auto;display:flex;justify-content:space-around;border-top:2px solid #2b3a2f;z-index:5;pointer-events:none}
+#lights i{width:11px;height:18px;margin-top:3px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:f 3s infinite}
+@keyframes f{0%,100%{opacity:1}45%{opacity:.85}48%{opacity:.15}51%{opacity:1}54%{opacity:.3}58%{opacity:1}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:4}
+#toggle{position:fixed;right:14px;bottom:14px;z-index:6}
+@media(prefers-reduced-motion:reduce){#lights i{animation:none}}
+</style></head><body><main>
+</head><body><main><h1>Bàn dịch bài Reddit</h1>
+<p><input id="url" placeholder="Dán link bài Reddit rồi bấm Enter"></p>
+<p><button id="load">Hiện bài viết</button> <span id="msg" role="status"></span></p>
+<section id="work" hidden><aside id="pics" hidden></aside><div id="col"><div id="post"></div><h2>Bình luận</h2><div id="list"></div>
+<h2>Bản xuất</h2><p><input id="foot" value="Dịch bởi " aria-label="Dòng ghi tên người dịch"></p>
+<p><button id="export">Export</button></p>
+<div id="result" hidden><textarea id="out" rows="18"></textarea><p><button id="copy">Chép</button> <button id="save">Tải file .txt</button> <span id="copyMsg"></span></p></div>
+</div></section></main><script src="fx.js"></script><script src="app.js"></script></body></html>
