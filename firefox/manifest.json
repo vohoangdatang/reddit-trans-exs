@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Vietnamese TransRedd",
-  "version": "1.6",
+  "version": "1.9",
   "action": {
     "default_title": "Vietnamese TransRedd",
     "default_icon": {

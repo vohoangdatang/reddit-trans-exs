@@ -40,6 +40,3 @@ function refreshPics(){
   box.hidden=!any;
   document.body.classList.toggle('hasimg',any);
 }
-document.getElementById('toggle').onclick=e=>{
-  e.target.textContent=document.body.classList.toggle('nosnow')?'Bật tuyết':'Tắt tuyết';
-};

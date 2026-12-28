@@ -8,9 +8,13 @@ const state=id=>D[id]||(D[id]={on:false,vi:''});
 function tree(listing){
   return (listing?.data?.children||[])
     .filter(x=>x.kind==='t1'&&!x.data.stickied&&x.data.author!=='AutoModerator'&&!['[deleted]','[removed]'].includes(x.data.body))
-    .map(({data:d})=>({id:d.id,a:d.author,s:d.score,t:d.body,m:media(d.body,d.media_metadata),n:5,open:true,kids:tree(d.replies)}))
+    .map(({data:d})=>({id:d.id,a:d.author,s:d.score,aw:awards(d),t:d.body,m:media(d.body,d.media_metadata),n:5,open:true,kids:tree(d.replies)}))
     .sort((a,b)=>b.s-a.s);
 }
+// Giải thưởng: tên, số lượng, icon
+const awards=d=>(d.all_awardings||[]).filter(a=>a?.name).map(a=>({n:a.name,c:a.count||1,i:a.resized_icons?.[1]?.url||a.icon_url||''}));
+const badges=list=>(list||[]).map(a=>el('span',{className:'award',title:a.n},a.i.startsWith('https://')?el('img',{src:a.i,alt:a.n}):a.n,a.c>1?'×'+a.c:''));
+const tag=list=>(list||[]).length?' ['+list.map(a=>a.n+(a.c>1?' ×'+a.c:'')).join(', ')+']':'';
 async function get(url){
   const r=await fetch(url,{credentials:'include'});
   if(!r.ok)throw new Error(r.status);
@@ -25,7 +29,7 @@ async function load(){
     if(!m)throw new Error('link');
     const j=await(await get('https://www.reddit.com/comments/'+m[1]+'.json?sort=top&limit=200&raw_json=1')).json();
     const d=j[0].data.children[0].data;
-    P={id:d.id,sub:d.subreddit,a:d.author,s:d.score,title:d.title,body:d.selftext||''};
+    P={id:d.id,sub:d.subreddit,a:d.author,s:d.score,aw:awards(d),title:d.title,body:d.selftext||''};
     showPics(d.crosspost_parent_list?.[0]||d);
     C=tree(j[1]).slice(0,10);
     try{D=JSON.parse(localStorage.getItem('d_'+P.id))||{}}catch(e){D={}}
@@ -43,7 +47,7 @@ function slot(id,label,original){
   return [el('label',{className:'head'},tick,...label),el('div',{className:'src'},original),box];
 }
 function item(c,top){
-  const d=el('div',{className:top?'card':'node'},...slot(c.id,['u/'+c.a,el('span',{},pts(c.s))],c.t));
+  const d=el('div',{className:top?'card':'node'},...slot(c.id,['u/'+c.a,el('span',{},pts(c.s)),...badges(c.aw)],c.t));
   if(c.kids.length){
     d.append(el('button',{className:'alt',textContent:c.open?'Ẩn trả lời':'Xem '+c.kids.length+' trả lời',onclick:()=>{c.open=!c.open;draw()}}));
     if(c.open){
@@ -56,7 +60,7 @@ function item(c,top){
 }
 function draw(){
   $('post').replaceChildren(
-    el('div',{className:'card'},el('div',{className:'head'},'r/'+P.sub),el('div',{className:'head'},'u/'+P.a,el('span',{},pts(P.s))),
+    el('div',{className:'card'},el('div',{className:'head'},'r/'+P.sub),el('div',{className:'head'},'u/'+P.a,el('span',{},pts(P.s)),...badges(P.aw)),
       ...slot('title',['Tiêu đề'],P.title),...(P.body?slot('body',['Nội dung bài'],P.body):[])));
   $('list').replaceChildren(...C.map(c=>item(c,true)));
   refreshPics();
@@ -67,11 +71,11 @@ function block(c,depth){
   const kids=c.kids.map(k=>block(k,depth+1)).filter(Boolean);
   const own=text(c.id,c.t);
   if(!own&&!kids.length)return '';
-  return ['>'.repeat(depth)+'u/'+c.a+' ('+pts(c.s)+')\n'+(own||c.t),...kids].join('\n\n');
+  return ['>'.repeat(depth)+'u/'+c.a+' ('+pts(c.s)+')'+tag(c.aw)+'\n'+(own||c.t),...kids].join('\n\n');
 }
 $('export').onclick=()=>{
   const line='\n_____________________\n';
-  const head=['r/'+P.sub+'\nu/'+P.a+' ('+pts(P.s)+')',text('title',P.title),text('body',P.body)].filter(Boolean).join('\n');
+  const head=['r/'+P.sub+'\nu/'+P.a+' ('+pts(P.s)+')'+tag(P.aw),text('title',P.title),text('body',P.body)].filter(Boolean).join('\n');
   $('out').value=[head,'Link Reddit: https://redd.it/'+P.id,...C.map(c=>block(c,0)).filter(Boolean)].join(line)+line+'\n'+$('foot').value;
   $('result').hidden=false;$('copyMsg').textContent='';
   saveBai();
